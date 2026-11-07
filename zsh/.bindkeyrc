@@ -34,6 +34,15 @@ function zvm_after_init() {
   function vm_word_end_5()  { repeat 5; do zle vi-forward-word-end; done; }
   function vm_word_back_5() { repeat 5; do zle vi-backward-word;  done; }
 
+  # Real no-op widget for MULTI-BYTE key sequences (arrows & friends).
+  # zle's matcher treats a sequence bound to `undefined-key` as unbound,
+  # so the ESC prefix never resolves: ESC fires alone (entering normal
+  # mode) and the remaining bytes run as vicmd commands (D == vi-kill-line
+  # deletes to end of line!). `undefined-key` is fine for single keys,
+  # where "unbound" and "no-op" behave identically; sequences need a real
+  # widget so the full escape sequence matches and is swallowed whole.
+  function vm_nop() { : }
+
   # C-a -> ggVG$ (select whole buffer, like nvim normal/insert C-a)
   function vm_select_all() {
     [[ -z $BUFFER ]] && return 0
@@ -224,7 +233,7 @@ function zvm_after_init() {
 
   for w in vm_up_line vm_down_line vm_up_line_9 vm_down_line_9 vm_word_end_5 vm_word_back_5 \
            vm_select_all vm_find_pair vm_read_char vm_yank_prefix vm_surround_add \
-           vm_op_translate; do
+           vm_op_translate vm_nop; do
     zvm_define_widget $w
   done
 
@@ -334,17 +343,16 @@ function zvm_after_init() {
   bindkey -M main '^Z' undefined-key
   bindkey -M main '^Y' undefined-key
   bindkey -M main '^_' undefined-key
-  bindkey -M main '^[[Z' undefined-key
-  bindkey -M main '^[[H' undefined-key
-  bindkey -M main '^[[F' undefined-key
-  # zsh-autocomplete leftovers: Alt+Up/Down and ESC-prefixed arrow variants
-  # arrive as one burst, so nopping them adds no ESC delay
-  bindkey -M main '^[[1;3A' undefined-key
-  bindkey -M main '^[[1;3B' undefined-key
-  bindkey -M main '^[^[OA' undefined-key
-  bindkey -M main '^[^[OB' undefined-key
-  bindkey -M main '^[^[[A' undefined-key
-  bindkey -M main '^[^[[B' undefined-key
+  # zsh-autocomplete leftovers (kept from the original config; undefined-key
+  # upgraded to vm_nop so they actually match): Shift+Tab, Alt+Up/Down and
+  # ESC-prefixed arrow variants, which arrive as one burst (no ESC delay)
+  bindkey -M main '^[[Z' vm_nop
+  bindkey -M main '^[[1;3A' vm_nop
+  bindkey -M main '^[[1;3B' vm_nop
+  bindkey -M main '^[^[OA' vm_nop
+  bindkey -M main '^[^[OB' vm_nop
+  bindkey -M main '^[^[[A' vm_nop
+  bindkey -M main '^[^[[B' vm_nop
   # Delete key: forward-delete in insert mode. Arrives as one burst, so it
   # matches instantly and cannot delay the lone-ESC exit.
   zvm_bindkey main '^[[3~' delete-char
@@ -383,10 +391,20 @@ function zvm_after_init() {
     bindkey -M visual "i$s" undefined-key
   done
 
-  # arrow keys: disabled (nvim <nop>)
-  for km in vicmd visual viopp viins; do
-    for k in '^[[A' '^[[B' '^[[C' '^[[D' '^[OA' '^[OB' '^[OC' '^[OD'; do
-      bindkey -M $km $k undefined-key
+  # navigation keys: disabled (nvim <nop>) -- plain arrows, Home/End
+  # (Fn+Left/Right), Insert, PgUp, PgDn. Only the CSI forms wezterm sends
+  # in its default (normal cursor key) mode; SS3 forms (^[OA-D, ^[OH/F) are
+  # deliberately not bound -- crashed-TUI residue only, not designed for.
+  # Delete (^[[3~) keeps a real function: forward-delete in insert mode,
+  # vm_nop in normal mode (see below). vm_nop (NOT undefined-key): see the
+  # widget definition above -- sequences bound to undefined-key never
+  # match, and the ESC prefix fires alone, running the trailing bytes as
+  # vicmd commands. menuselect included: with the completion menu open
+  # (zsh-autocomplete) keys resolve in that map.
+  for km in vicmd visual viopp viins menuselect; do
+    for k in '^[[A' '^[[B' '^[[C' '^[[D' '^[[H' '^[[F' \
+             '^[[2~' '^[[5~' '^[[6~'; do
+      bindkey -M $km $k vm_nop
     done
   done
 
@@ -421,8 +439,6 @@ function zvm_after_init() {
   bindkey -M vicmd -- - undefined-key
 
   # final audit: remove remaining unused defaults
-  bindkey -M vicmd '^[[F' undefined-key
-  bindkey -M vicmd '^[[H' undefined-key
   bindkey -M visual 'o' undefined-key
   bindkey -M main '^W' undefined-key
   bindkey -M viins '^J' undefined-key
@@ -462,7 +478,7 @@ function zvm_after_init() {
 
   # remaining dead keys: ':' (execute-named-cmd) and Delete in normal mode
   bindkey -M vicmd ':' undefined-key
-  bindkey -M vicmd '^[[3~' undefined-key
+  bindkey -M vicmd '^[[3~' vm_nop
 }
 
 # ─── menuselect ──────────────────────────────────────────────────────────
