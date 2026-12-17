@@ -19,6 +19,8 @@ ln -sf ~/.config/eza/eza-themes/themes/tokyonight.yml ~/.config/eza/theme.yml
 
 dconf load / <~/.config/dconf.ini
 
+ln -sf ~/.config/rime-ice/ ~/.local/share/fcitx5/rime
+
 # enable multimedia
 # https://rpmfusion.org/Configuration
 sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
