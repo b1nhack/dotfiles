@@ -13,9 +13,6 @@
 [submodule "zsh/plugins/zsh-autocomplete"]
 	path = zsh/plugins/zsh-autocomplete
 	url = https://github.com/b1nhack/zsh-autocomplete.git
-[submodule "ibus/rime"]
-	path = ibus/rime
-	url = https://github.com/iDvel/rime-ice.git
 [submodule "zsh/plugins/tokyonight.zsh-fsh"]
 	path = zsh/plugins/tokyonight.zsh-fsh
 	url = https://github.com/b1nhack/tokyonight.zsh-fsh.git
