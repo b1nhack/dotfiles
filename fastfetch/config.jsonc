@@ -9,7 +9,7 @@
     },
     {
       "type": "host",
-      "format": "{version}",
+      "format": "{name}",
     },
     "kernel",
     "uptime",
