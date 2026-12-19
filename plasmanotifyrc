@@ -1,0 +1,8 @@
+[Applications][org.kde.spectacle]
+ShowInHistory=false
+
+[DoNotDisturb]
+WhenFullscreen=false
+
+[Notifications]
+PopupPosition=TopRight
