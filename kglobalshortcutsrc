@@ -308,7 +308,7 @@ _launch=none
 
 [services][org.kde.krunner.desktop]
 RunClipboard=none
-_launch=Meta+Space
+_launch=Alt+Space
 
 [services][org.kde.kscreen.desktop]
 ShowOSD=Display
