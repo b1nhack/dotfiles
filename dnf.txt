@@ -12,6 +12,7 @@ fd-find
 ffmpeg
 git-delta
 git-email
+gnupg2-utils
 intel-media-driver
 keepassxc
 libfprint-2-tod1-broadcom-cv3plus
