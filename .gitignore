@@ -12,7 +12,6 @@ autostart/*
 baloofileinformationrc
 bluedevilglobalrc
 dconf/
-discoverrc
 emaildefaults
 emailidentities
 fcitx/
@@ -26,6 +25,7 @@ io.github.clash-verge-rev.clash-verge-rev/
 kactivitymanagerd-pluginsrc
 kactivitymanagerd-statsrc
 kactivitymanagerdrc
+kaddressbookrc
 kamosorc
 kcminputrc
 kconf_updaterc
@@ -35,7 +35,6 @@ kdedefaults/
 kfontinstuirc
 khelpcenterrc
 kioslaverc
-kleopatrarc
 klipperrc
 kmail2rc
 kmailsearchindexingrc
@@ -48,6 +47,8 @@ libaccounts-glib/
 mailtransports
 mozilla/
 opencode/service.json
+pimdataexporterrc
+pimpluginsrc
 plasma-localerc
 plasma-nm
 plasma-welcomerc
