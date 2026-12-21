@@ -15,8 +15,6 @@ export RUSTUP_AUTO_INSTALL=0
 
 export GNUPGHOME="$HOME/.local/share/gnupg"
 
-export SSH_ASKPASS_REQUIRE=prefer
-
 export EDITOR="nvim"
 export LESSHISTFILE="-"
 export MANPAGER="nvim +Man!"
