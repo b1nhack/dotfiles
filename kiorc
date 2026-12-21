@@ -1,9 +1,0 @@
-[Confirmations]
-ConfirmDelete=true
-ConfirmEmptyTrash=true
-ConfirmHide=false
-ConfirmRenameFileType=false
-ConfirmTrash=true
-
-[Executable scripts]
-behaviourOnLaunch=alwaysAsk
