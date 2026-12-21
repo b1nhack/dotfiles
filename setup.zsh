@@ -17,8 +17,6 @@ ln -sf ~/.config/gnupg/dirmngr.conf ~/.local/share/gnupg/dirmngr.conf
 
 ln -sf ~/.config/eza/eza-themes/themes/tokyonight.yml ~/.config/eza/theme.yml
 
-dconf load / <~/.config/dconf.ini
-
 ln -sf ~/.config/rime-ice/ ~/.local/share/fcitx5/rime
 
 # enable multimedia
