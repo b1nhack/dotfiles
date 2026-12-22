@@ -23,7 +23,6 @@ msmtp
 musl-gcc
 neomutt
 neovim
-nvtop
 qemu
 rizin
 rpmfusion-free-appstream-data
