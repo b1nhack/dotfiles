@@ -10,6 +10,13 @@
 - Keep changes inside the current project and `/tmp/opencode/` only. Do not touch system configs, and clean up files you create.
 - Never install packages system-wide or user-globally: no `dnf install`, `rpm -ivh`, `npm install -g`, `uv tool install`, or `cargo install`.
 
+## No privilege escalation
+
+- Never run `sudo`, `su`, `doas`, `pkexec`, or any other privilege-escalation command — not even non-interactive probes like `sudo -n` or `sudo -k`.
+- Do not attempt elevation by other means either: no `setuid`/`setcap` tricks, no editing `/etc/sudoers`, no modifying group memberships, no auth-agent hijacking.
+- If a task genuinely needs root, print the exact commands and let the user run them; wait for the user to report the results before proceeding.
+- This applies to every tool and execution path: shell commands, scripts, subprocesses, and interactive dialogs alike.
+
 ## Scripts and tools
 
 - Prefer Python for one-off tasks and scratch scripts. Use uv for all environments and packages — never the system Python or system `pip`:
