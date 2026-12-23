@@ -2,6 +2,7 @@
 @virtualization
 bear
 btrfs-assistant
+clang
 clash-verge
 dwarves
 eza
@@ -19,8 +20,11 @@ libfprint-2-tod1-broadcom-cv3plus
 libfprint-tod
 libfprint-tod-selinux
 librime-lua
+lld
+llvm
 msmtp
 musl-gcc
+ncurses-devel
 neomutt
 neovim
 qemu
@@ -31,6 +35,7 @@ rpmfusion-nonfree-appstream-data
 rpmfusion-nonfree-release
 rustup
 starship
+virtme-ng
 wezterm
 xh
 zsh
