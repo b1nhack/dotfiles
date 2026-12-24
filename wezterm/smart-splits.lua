@@ -1,7 +1,7 @@
 local M = {}
 
-local wezterm = require('wezterm')
-local smart_splits = wezterm.plugin.require('https://github.com/smart-splits-nvim/backend-wezterm')
+local wezterm = require("wezterm")
+local smart_splits = wezterm.plugin.require("https://github.com/smart-splits-nvim/backend-wezterm")
 
 ---@param config Config
 function M.setup(config)
@@ -12,13 +12,13 @@ function M.setup(config)
     -- direction_keys = { 'h', 'j', 'k', 'l' },
     -- move/resize can also be configured separately, e.g.:
     direction_keys = {
-      move = { 'n', 'e', 'u', 'i' },
-      resize = { 'LeftArrow', 'DownArrow', 'UpArrow', 'RightArrow' },
+      move = { "n", "e", "u", "i" },
+      resize = { "LeftArrow", "DownArrow", "UpArrow", "RightArrow" },
     },
 
     modifiers = {
-      move = 'ALT', -- e.g. CTRL+h to move left
-      resize = 'SHIFT', -- e.g. META+h to resize left
+      move = "ALT", -- e.g. CTRL+h to move left
+      resize = "SHIFT", -- e.g. META+h to resize left
     },
 
     -- what happens when there's no WezTerm pane in that direction: both a *direct* keypress in a
@@ -28,13 +28,13 @@ function M.setup(config)
     --   'wrap'  -- activate the farthest pane in the opposite direction
     --   'split' -- split the current pane in that direction
     --   function(ctx) ... end -- decide yourself; see below
-    at_edge = 'stop',
+    at_edge = "stop",
 
     -- block navigation (both a direct keypress and a request from Neovim) while the current pane
     -- is zoomed in
     block_nav_on_zoom = true,
 
-    log_level = 'info', -- 'error' | 'warn' | 'info'
+    log_level = "info", -- 'error' | 'warn' | 'info'
   })
 end
 
