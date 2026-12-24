@@ -1,1 +1,1 @@
-cargo install tealdeer
+cargo install tealdeer emmylua_ls emmylua_formatter
