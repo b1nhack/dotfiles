@@ -28,3 +28,6 @@
 [submodule "rime-ice"]
 	path = rime-ice
 	url = https://github.com/iDvel/rime-ice.git
+[submodule "ibus/rime"]
+	path = ibus/rime
+	url = https://github.com/iDvel/rime-ice.git
