@@ -4,7 +4,8 @@ export ZDOTDIR="$HOME/.config/zsh"
 export ESCDELAY=0
 
 export PATH="$PATH:$HOME/.local/share/cargo/bin"
-export PATH="$PATH:/home/b1n/.local/bin"
+export PATH="$PATH:$HOME/.local/bin"
+export PATH="$PATH:$HOME/.opencode/bin"
 
 export EZA_CONFIG_DIR="$HOME/.config/eza"
 export RZ_RCFILE="$HOME/.config/rizin/rizinrc"

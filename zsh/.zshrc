@@ -64,6 +64,3 @@ chpwd_recent_dirs() { }
 
 unset HISTFILE
 eval "$(starship init zsh)"
-
-# opencode
-export PATH=/home/b1n/.opencode/bin:$PATH
