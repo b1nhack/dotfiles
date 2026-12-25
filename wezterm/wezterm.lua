@@ -1,4 +1,4 @@
-local wezterm = require("wezterm")
+local wezterm = require("wezterm") --[[@as Wezterm]]
 local keymap = require("keymap")
 local utils = require("utils")
 local smart_splits = require("smart-splits")
