@@ -18,6 +18,8 @@ ln -sf ~/.config/gnupg/dirmngr.conf ~/.local/share/gnupg/dirmngr.conf
 
 ln -sf ~/.config/eza/eza-themes/themes/tokyonight.yml ~/.config/eza/theme.yml
 
+gsettings set org.gnome.desktop.input-sources xkb-options "['caps:escape']"
+
 ln -sf ~/.config/rime-ice/ ~/.local/share/fcitx5/rime
 
 # enable multimedia
