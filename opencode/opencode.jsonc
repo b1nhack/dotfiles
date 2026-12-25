@@ -74,4 +74,42 @@
     "-opencode.provider.xai",
     "-opencode.provider.zenmux",
   ],
+
+  "provider": {
+    "x6": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "X6.AI",
+      "options": {
+        "baseURL": "https://api.x6.ai/v1",
+        "apiKey": "{file:~/.secrets/x6}",
+      },
+      "models": {
+        "zhipu/glm-5.3-flash-discount": {
+          "name": "GLM-5.3-Flash Discount",
+        },
+      },
+    },
+  },
+
+  "provider": {
+    "starlink": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Starlink",
+      "options": {
+        "baseURL": "https://ai.xship.top/v1",
+        "apiKey": "{file:~/.secrets/starlink}",
+      },
+      "models": {
+        "gpt-6.3-astra": {
+          "name": "GPT-6.3 Astra",
+        },
+        "gemini-4-carbon:free": {
+          "name": "gemini-4-carbon:free",
+        },
+        "gemini-helium:free": {
+          "name": "gemini-helium:free",
+        },
+      },
+    },
+  },
 }
