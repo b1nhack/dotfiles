@@ -1,7 +1,0 @@
-[Desktop Entry]
-Exec=/usr/bin/ssh-add
-Icon=
-Name=ssh-add
-Path=
-Terminal=False
-Type=Application
