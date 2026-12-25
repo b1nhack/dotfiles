@@ -4,6 +4,7 @@ mkdir -p ~/.config/fsh
 ln -sf ~/.config/zsh/plugins/tokyonight.zsh-fsh/themes/tokyonight-night.ini ~/.config/fsh/tokyonight-night.ini
 # fast-theme XDG:tokyonight-night
 
+mkdir -p ~/.config/bat/themes
 ln -sf ~/.config/tokyonight.nvim/extras/sublime/tokyonight_night.tmTheme ~/.config/bat/themes/tokyonight_night.tmTheme
 bat cache --build
 
