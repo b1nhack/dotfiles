@@ -89,9 +89,7 @@
         },
       },
     },
-  },
 
-  "provider": {
     "starlink": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "Starlink",
