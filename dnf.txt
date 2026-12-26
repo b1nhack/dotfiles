@@ -24,6 +24,7 @@ musl-gcc
 ncurses-devel
 neomutt
 neovim
+qemu
 rizin
 rpmfusion-free-appstream-data
 rpmfusion-free-release
