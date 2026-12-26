@@ -28,3 +28,6 @@
 [submodule "ibus/rime"]
 	path = ibus/rime
 	url = https://github.com/iDvel/rime-ice.git
+[submodule "zsh/plugins/zsh-title"]
+	path = zsh/plugins/zsh-title
+	url = https://github.com/b1nhack/zsh-title.git

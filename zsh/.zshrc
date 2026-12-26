@@ -53,6 +53,7 @@ source $ZDOTDIR/plugins/zsh-autocomplete/zsh-autocomplete.plugin.zsh
 source $ZDOTDIR/plugins/tokyonight.zsh-fsh/extras/zsh-autocomplete/tokyonight-night.zsh
 source $ZDOTDIR/plugins/tokyonight.zsh-fsh/extras/history-substring-search/tokyonight-night.zsh
 source $ZDOTDIR/plugins/tokyonight.zsh-fsh/extras/zsh-vi-mode/tokyonight-night.zsh
+source $ZDOTDIR/plugins/zsh-title/zsh-title.plugin.zsh
 
 source $ZDOTDIR/.aliasrc
 source $ZDOTDIR/.bindkeyrc
