@@ -1,6 +1,7 @@
-local wezterm = require("wezterm") --[[@as Wezterm]]
+local wezterm = require("wezterm") --[[@as WezTerm]]
+local startup = require("startup")
+local status = require("status")
 local keymap = require("keymap")
-local utils = require("utils")
 local smart_splits = require("smart-splits")
 
 ---@type Config
@@ -51,59 +52,8 @@ config.quote_dropped_files = "Posix"
 config.term = "xterm-direct"
 config.enable_kitty_keyboard = true
 
--- Programs leave the OSC title behind on exit (neomutt) or clear it
--- (opencode), so the pane title is only meaningful while that program is
--- the foreground process. When the shell is in the foreground, show the
--- shell name instead; otherwise show the program's own title, falling
--- back to its process name.
-local SHELL_NAMES = {
-  zsh = true,
-  bash = true,
-  fish = true,
-  sh = true,
-  dash = true,
-  ksh = true,
-  tcsh = true,
-}
-
-wezterm.on("format-tab-title", function(tab)
-  local pane = tab.active_pane
-
-  -- an explicitly set tab title always wins
-  if tab.tab_title and #tab.tab_title > 0 then
-    return tab.tab_title
-  end
-
-  local ok, info = pcall(function()
-    return wezterm.mux.get_pane(pane.pane_id)
-      :get_foreground_process_info()
-  end)
-  local fg_name = (ok and info and info.name) or ""
-
-  if SHELL_NAMES[fg_name] then
-    -- at the prompt: any OSC title here is stale, show the shell name
-    return fg_name
-  end
-  if pane.title and #pane.title > 0 then
-    -- a program is in the foreground: trust its own title
-    return pane.title
-  end
-  return (fg_name ~= "" and fg_name) or "shell"
-end)
-
-wezterm.on("gui-startup", function(cmd)
-  local _, _, window = wezterm.mux.spawn_window(cmd or {})
-  window:gui_window():toggle_fullscreen()
-end)
-
-wezterm.on("update-status", function(window, pane)
-  if keymap.is_visual(window, pane) then
-    utils.set_visual(window)
-  else
-    utils.set_normal(window)
-  end
-end)
-
+startup.setup()
+status.setup()
 keymap.setup(config)
 smart_splits.setup(config)
 
