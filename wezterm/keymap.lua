@@ -47,6 +47,14 @@ local function enter_copy_mode_select_mode(mode)
   end)
 end
 
+local function repeat_action(action, n)
+  local actions = {}
+  for i = 1, n do
+    actions[i] = action
+  end
+  return act.Multiple(actions)
+end
+
 ---@param config Config
 function M.setup(config)
   config.disable_default_key_bindings = true
@@ -106,11 +114,11 @@ function M.setup(config)
 
   config.key_tables = {
     search_mode = {
+      { key = "Enter", mods = "NONE", action = act.CopyMode("NextMatch") },
       { key = "Enter", mods = "SHIFT", action = act.CopyMode("PriorMatch") },
       { key = "Escape", mods = "NONE", action = act.CopyMode("Close") },
-      { key = "Enter", mods = "NONE", action = act.CopyMode("NextMatch") },
       { key = "r", mods = "CTRL", action = act.CopyMode("CycleMatchType") },
-      { key = "u", mods = "CTRL", action = act.CopyMode("ClearPattern") },
+      { key = "w", mods = "CTRL", action = act.CopyMode("ClearPattern") },
     },
 
     copy_mode = {
@@ -120,40 +128,22 @@ function M.setup(config)
         action = act.Multiple({ act.ScrollToBottom, act.ClearSelection, act.CopyMode("Close") }),
       },
       { key = "h", mods = "NONE", action = act.CopyMode("MoveForwardWordEnd") },
+      { key = "H", mods = "SHIFT", action = repeat_action(act.CopyMode("MoveForwardWordEnd"), 5) },
       { key = "b", mods = "NONE", action = act.CopyMode("MoveBackwardWord") },
+      { key = "B", mods = "SHIFT", action = repeat_action(act.CopyMode("MoveBackwardWord"), 5) },
       { key = "N", mods = "SHIFT", action = act.CopyMode("MoveToStartOfLineContent") },
       { key = "I", mods = "SHIFT", action = act.CopyMode("MoveToEndOfLineContent") },
       { key = "G", mods = "SHIFT", action = act.CopyMode("MoveToScrollbackBottom") },
       { key = "g", mods = "NONE", action = act.CopyMode("MoveToScrollbackTop") },
       {
-        key = "u",
+        key = "U",
         mods = "SHIFT",
-        action = act.Multiple({
-          act.CopyMode("MoveUp"),
-          act.CopyMode("MoveUp"),
-          act.CopyMode("MoveUp"),
-          act.CopyMode("MoveUp"),
-          act.CopyMode("MoveUp"),
-          act.CopyMode("MoveUp"),
-          act.CopyMode("MoveUp"),
-          act.CopyMode("MoveUp"),
-          act.CopyMode("MoveUp"),
-        }),
+        action = repeat_action(act.CopyMode("MoveUp"), 9),
       },
       {
-        key = "e",
+        key = "E",
         mods = "SHIFT",
-        action = act.Multiple({
-          act.CopyMode("MoveDown"),
-          act.CopyMode("MoveDown"),
-          act.CopyMode("MoveDown"),
-          act.CopyMode("MoveDown"),
-          act.CopyMode("MoveDown"),
-          act.CopyMode("MoveDown"),
-          act.CopyMode("MoveDown"),
-          act.CopyMode("MoveDown"),
-          act.CopyMode("MoveDown"),
-        }),
+        action = repeat_action(act.CopyMode("MoveDown"), 9),
       },
       { key = "n", mods = "NONE", action = act.CopyMode("MoveLeft") },
       { key = "e", mods = "NONE", action = act.CopyMode("MoveDown") },
@@ -179,7 +169,7 @@ function M.setup(config)
 
       {
         key = "Y",
-        mods = "NONE",
+        mods = "SHIFT",
         action = act.Multiple({
           act.CopyTo("ClipboardAndPrimarySelection"),
           act.ScrollToBottom,
