@@ -512,3 +512,4 @@ bindkey -rpM menuselect ""
 bindkey -M menuselect "^E" menu-complete
 bindkey -M menuselect "^U" reverse-menu-complete
 bindkey -M menuselect "^K" send-break
+bindkey -M menuselect '^[[105;5u' .end-of-line
