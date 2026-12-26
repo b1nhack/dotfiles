@@ -84,6 +84,9 @@
         "apiKey": "{file:~/.secrets/x6}",
       },
       "models": {
+        "openai/gpt-6.3-astra-discount": {
+          "name": "GPT-6.3 Astra Discount",
+        },
         "zhipu/glm-5.3-flash-discount": {
           "name": "GLM-5.3-Flash Discount",
         },
