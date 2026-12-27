@@ -14,8 +14,6 @@ $env.RUSTUP_HOME = ("~/.local/share/rustup" | path expand)
 $env.CARGO_HOME = ("~/.local/share/cargo" | path expand)
 $env.RUSTUP_AUTO_INSTALL = 0
 
-$env.GNUPGHOME = ("~/.local/share/gnupg" | path expand)
-
 $env.EDITOR = "nvim"
 $env.VISUAL = "nvim"
 $env.MANPAGER = "nvim +Man!"
