@@ -1,8 +1,5 @@
 bat/themes/
 eza/theme.yml
-fsh/
-kitty/get_layout.py
-kitty/pass_keys.py
 nvim/
 
 .gsd-keyboard.settings-ported
