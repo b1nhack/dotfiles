@@ -110,9 +110,6 @@ function M.setup(config)
 
     { key = "PageUp", mods = "NONE", action = act.ScrollByPage(-1) },
     { key = "PageDown", mods = "NONE", action = act.ScrollByPage(1) },
-
-    -- fix zsh C-i
-    { key = "i", mods = "CTRL", action = act.SendString("\x1b[105;5u") },
   }
 
   config.key_tables = {
