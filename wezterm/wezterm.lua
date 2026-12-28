@@ -4,19 +4,18 @@ local status = require("status")
 local keymap = require("keymap")
 local smart_splits = require("smart-splits")
 
+local font = wezterm.font_with_fallback({
+  "MonaspiceNe NF",
+  "Noto Sans Mono CJK SC",
+})
+
 ---@type Config
 local config = wezterm.config_builder()
 
 -- window
 config.window_content_alignment = { horizontal = "Center", vertical = "Center" }
 config.window_padding = { left = 0, right = 0, top = 0, bottom = 0 }
-
-config.window_frame = {
-  font = wezterm.font_with_fallback({
-    "MonaspiceNe NF",
-    "Noto Sans Mono CJK SC",
-  }),
-}
+config.window_frame = { font = font }
 
 -- tab bar
 config.tab_bar_at_bottom = true
@@ -26,11 +25,7 @@ config.show_tab_index_in_tab_bar = false
 config.integrated_title_button_style = "Gnome"
 
 -- font
-config.font = wezterm.font_with_fallback({
-  "MonaspiceNe NF",
-  "Noto Sans Mono CJK SC",
-})
-
+config.font = font
 config.font_size = 13.0
 config.line_height = 1.2
 
