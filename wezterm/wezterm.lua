@@ -47,6 +47,7 @@ config.canonicalize_pasted_newlines = "LineFeed"
 config.quote_dropped_files = "Posix"
 config.term = "xterm-direct"
 config.enable_kitty_keyboard = true
+config.scrollback_lines = 10000
 
 startup.setup()
 status.setup()
