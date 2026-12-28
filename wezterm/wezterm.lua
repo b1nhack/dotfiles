@@ -48,6 +48,7 @@ config.quote_dropped_files = "Posix"
 config.term = "xterm-direct"
 config.enable_kitty_keyboard = true
 config.scrollback_lines = 10000
+config.animation_fps = 30
 
 startup.setup()
 status.setup()
