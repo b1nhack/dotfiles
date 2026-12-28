@@ -34,7 +34,7 @@ function M.setup(config)
     -- is zoomed in
     block_nav_on_zoom = true,
 
-    log_level = "info", -- 'error' | 'warn' | 'info'
+    log_level = "warn", -- 'error' | 'warn' | 'info'
   })
 end
 
