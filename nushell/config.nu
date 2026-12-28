@@ -29,7 +29,7 @@ tokyo-night set color_config
 # ------------------------
 
 $env.config.history.file_format = "sqlite"
-$env.config.history.path = ($nu.home-dir | path join ".local" "share" "nushell")
+$env.config.history.path = ("~/.local/share/nushell" | path expand)
 
 # ----------------------
 # Miscellaneous Settings
