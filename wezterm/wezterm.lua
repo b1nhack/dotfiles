@@ -5,7 +5,7 @@ local keymap = require("keymap")
 local smart_splits = require("smart-splits")
 
 ---@type Config
-local config = {}
+local config = wezterm.config_builder()
 
 -- window
 config.window_content_alignment = { horizontal = "Center", vertical = "Center" }
@@ -41,6 +41,8 @@ config.underline_position = "-2pt"
 
 -- mouse
 config.mouse_wheel_scrolls_tabs = false
+config.swallow_mouse_click_on_pane_focus = true
+config.swallow_mouse_click_on_window_focus = true
 
 -- quick select
 config.quick_select_alphabet = "arstqwfpzxcvneioluymdhgjbk"
