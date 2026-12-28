@@ -1,5 +1,5 @@
 local wezterm = require("wezterm") --[[@as WezTerm]]
-local startup = require("startup")
+local fullscreen = require("fullscreen")
 local status = require("status")
 local keymap = require("keymap")
 local smart_splits = require("smart-splits")
@@ -50,7 +50,7 @@ config.enable_kitty_keyboard = true
 config.scrollback_lines = 10000
 config.animation_fps = 30
 
-startup.setup()
+fullscreen.setup()
 status.setup()
 keymap.setup(config)
 smart_splits.setup(config)
