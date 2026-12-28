@@ -49,13 +49,6 @@ $env.config.cursor_shape.vi_normal = "block"
 $env.config.auto_pairs.enable = true
 
 # --------------------
-# Completions Behavior
-# --------------------
-
-$env.config.show_hints = true
-$env.config.completions.algorithm = "prefix"
-
-# --------------------
 # Terminal Integration
 # --------------------
 
