@@ -2,50 +2,6 @@ local M = {}
 
 local wezterm = require("wezterm") --[[@as Wezterm]]
 local act = wezterm.action
-local utils = require("utils")
-
-local is_select_mode = {}
-
--- prune closed pane
-local function prune_select_mode()
-  if next(is_select_mode) == nil then
-    return
-  end
-  local live = {}
-  for _, w in ipairs(wezterm.mux.all_windows()) do
-    for _, tab in ipairs(w:tabs()) do
-      for _, pane in ipairs(tab:panes()) do
-        live[pane:pane_id()] = true
-      end
-    end
-  end
-  for pane_id in pairs(is_select_mode) do
-    if not live[pane_id] then
-      is_select_mode[pane_id] = nil
-    end
-  end
-end
-
----@param window Window
----@param pane   Pane
----@return boolean
-function M.is_visual(window, pane)
-  local pane_id = pane:pane_id()
-  if window:active_key_table() ~= "copy_mode" then
-    is_select_mode[pane_id] = nil
-    prune_select_mode()
-    return false
-  end
-  return is_select_mode[pane_id] == true
-end
-
-local function enter_copy_mode_select_mode(mode)
-  return wezterm.action_callback(function(window, pane)
-    window:perform_action(act.CopyMode({ SetSelectionMode = mode }), pane)
-    is_select_mode[pane:pane_id()] = true
-    utils.set_visual(window)
-  end)
-end
 
 local function repeat_action(action, n)
   local actions = {}
@@ -154,17 +110,17 @@ function M.setup(config)
       {
         key = "v",
         mods = "NONE",
-        action = enter_copy_mode_select_mode("Cell"),
+        action = act.CopyMode({ SetSelectionMode = "Cell" }),
       },
       {
         key = "v",
         mods = "CTRL",
-        action = enter_copy_mode_select_mode("Block"),
+        action = act.CopyMode({ SetSelectionMode = "Block" }),
       },
       {
         key = "V",
         mods = "SHIFT",
-        action = enter_copy_mode_select_mode("Line"),
+        action = act.CopyMode({ SetSelectionMode = "Line" }),
       },
 
       {

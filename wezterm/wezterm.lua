@@ -1,8 +1,9 @@
 local wezterm = require("wezterm") --[[@as WezTerm]]
+
 local fullscreen = require("fullscreen")
-local status = require("status")
 local keymap = require("keymap")
-local smart_splits = require("smart-splits")
+local smart_splits = require("plugin-smart-splits")
+local tabline = require("plugin-tabline")
 
 local font = wezterm.font_with_fallback({
   "MonaspiceNe NF",
@@ -51,8 +52,8 @@ config.scrollback_lines = 10000
 config.animation_fps = 30
 
 fullscreen.setup()
-status.setup()
 keymap.setup(config)
 smart_splits.setup(config)
+tabline.setup(config)
 
 return config

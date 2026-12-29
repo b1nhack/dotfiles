@@ -11,12 +11,12 @@ function M.setup()
     local seen = wezterm.GLOBAL.seen_windows or {}
     -- set a flag if we haven't seen this window before
     local is_new_window = not seen[id]
-    -- and update the mapping
-    seen[id] = true
-    wezterm.GLOBAL.seen_windows = seen
 
     -- now act upon the flag
     if is_new_window then
+      -- and update the mapping
+      seen[id] = true
+      wezterm.GLOBAL.seen_windows = seen
       window:toggle_fullscreen()
     end
   end)
