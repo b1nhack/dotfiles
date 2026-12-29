@@ -63,9 +63,6 @@ function M.setup(config)
         act.SendKey({ key = "l", mods = "CTRL" }),
       }),
     },
-
-    { key = "PageUp", mods = "NONE", action = act.ScrollByPage(-1) },
-    { key = "PageDown", mods = "NONE", action = act.ScrollByPage(1) },
   }
 
   config.key_tables = {
