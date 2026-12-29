@@ -40,6 +40,7 @@
       "resource": "*",
       "effect": "allow",
     },
+    { "action": "opencode_api", "resource": "*", "effect": "ask" },
   ],
 
   "plugins": [
