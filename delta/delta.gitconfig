@@ -1,7 +1,7 @@
 # vim: filetype=gitconfig
 
 [include]
-path = ../tokyonight.nvim/extras/delta/tokyonight_night.gitconfig
+path = ~/.config/tokyonight.nvim/extras/delta/tokyonight_night.gitconfig
 
 [delta]
 navigate = true
