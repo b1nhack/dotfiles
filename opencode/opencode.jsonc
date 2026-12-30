@@ -76,41 +76,41 @@
     "-opencode.provider.zenmux",
   ],
 
-  "provider": {
+  "providers": {
     "x6": {
-      "npm": "@ai-sdk/openai-compatible",
       "name": "X6.AI",
-      "options": {
-        "baseURL": "https://api.x6.ai/v1",
-        "apiKey": "{file:~/.secrets/x6}",
-      },
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": { "baseURL": "https://api.x6.ai/v1" },
       "models": {
-        "openai/gpt-6.3-astra-discount": {
-          "name": "GPT-6.3 Astra Discount",
-        },
-        "zhipu/glm-5.3-flash-discount": {
-          "name": "GLM-5.3-Flash Discount",
-        },
+        "openai/gpt-6.3-astra-discount": { "name": "GPT-6.3 Astra Discount" },
+        "openai/gpt-6.2-sol-discount": { "name": "GPT-6.2 Sol Discount" },
       },
     },
 
     "starlink": {
-      "npm": "@ai-sdk/openai-compatible",
       "name": "Starlink",
-      "options": {
-        "baseURL": "https://ai.xship.top/v1",
-        "apiKey": "{file:~/.secrets/starlink}",
-      },
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": { "baseURL": "https://ai.xship.top/v1" },
       "models": {
-        "gpt-6.3-astra": {
-          "name": "GPT-6.3 Astra",
-        },
-        "gemini-4-carbon:free": {
-          "name": "gemini-4-carbon:free",
-        },
-        "gemini-helium:free": {
-          "name": "gemini-helium:free",
-        },
+        "claude-fable-5-2": { "name": "Claude Fable 5.2" },
+        "claude-opus-5-6": { "name": "Claude Opus 5.6" },
+        "claude-sonnet-5-6": { "name": "Claude Sonnet 5.6" },
+        "claude-haiku-5-5": { "name": "Claude Haiku 5.5" },
+        "gemini-neon": { "name": "Gemini Neon" },
+        "gemini-carbon": { "name": "Gemini Carbon" },
+        "gemini-helium": { "name": "Gemini Helium" },
+        "gemini-hydrogen": { "name": "Gemini Hydrogen" },
+        "gemini-neon:free": { "name": "Gemini Neon:Free" },
+        "gemini-carbon:free": { "name": "Gemini Carbon:Free" },
+        "gemini-helium:free": { "name": "Gemini Helium:Free" },
+        "gemini-hydrogen:free": { "name": "Gemini Hydrogen:Free" },
+        "gpt-6.3-astra": { "name": "GPT-6.3 Astra" },
+        "gpt-6.2-sol": { "name": "GPT-6.2 Sol" },
+        "gpt-6.1-terra": { "name": "GPT-6.1 Terra" },
+        "gpt-6-luna": { "name": "GPT-6 Luna" },
+        "gpt-6.2-sol:free": { "name": "GPT-6.2 Sol:Free" },
+        "gpt-6.1-terra:free": { "name": "GPT-6.1 Terra:Free" },
+        "gpt-6-luna:free": { "name": "GPT-6 Luna:Free" },
       },
     },
   },
