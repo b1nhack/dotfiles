@@ -3,6 +3,7 @@
 @virtualization
 bear
 btrfs-assistant
+carapace-bin
 clang
 clash-verge
 dwarves
@@ -25,6 +26,7 @@ musl-gcc
 ncurses-devel
 neomutt
 neovim
+nushell
 qemu
 rizin
 rpmfusion-free-appstream-data
