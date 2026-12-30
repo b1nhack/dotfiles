@@ -4,26 +4,25 @@
     "title",
     "separator",
     {
-      "type": "os",
-      "format": "{name}",
-    },
-    {
       "type": "host",
       "format": "{name}",
     },
+    {
+      "type": "display",
+      "format": "{width}x{height} @ {refresh-rate} Hz",
+    },
     "kernel",
+    {
+      "type": "os",
+      "format": "{pretty-name}",
+    },
     "uptime",
+    "terminal",
     {
       "type": "shell",
       "format": "{pretty-name} {version}",
     },
     "editor",
-    "terminal",
-    {
-      "type": "display",
-      "format": "{width}x{height} @ {refresh-rate}Hz",
-      "key": "Display",
-    },
     {
       "type": "cpu",
       "format": "{name} @ {freq-max}",
@@ -34,12 +33,12 @@
     },
     {
       "type": "memory",
-      "format": "{total} {percentage}",
+      "format": " {used} / {total} ({percentage})",
     },
     {
       "type": "disk",
       "showExternal": false,
-      "format": "{size-total} {size-percentage}",
+      "format": "{size-used} / {size-total} ({size-percentage})",
       "key": "Disk",
     },
     {
