@@ -28,7 +28,7 @@ function M.setup(config)
     {
       key = "t",
       mods = "SUPER",
-      action = act.SpawnCommandInNewTab({ domain = "CurrentPaneDomain", cwd = "~" }),
+      action = act.SpawnCommandInNewTab({ domain = "CurrentPaneDomain", cwd = wezterm.home_dir }),
     },
 
     { key = "[", mods = "ALT", action = act.ActivateTabRelativeNoWrap(-1) },
