@@ -92,5 +92,6 @@ starship init nu | save -f ($nu.data-dir | path join "vendor/autoload/starship.n
 # --------
 
 $env.CARAPACE_LENIENT = 1
+$env.CARAPACE_MATCH = 1
 $env.CARAPACE_BRIDGES = "bash"
 carapace _carapace nushell | save --force ($nu.user-autoload-dirs | first | path join "carapace.nu")
