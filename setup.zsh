@@ -9,7 +9,6 @@ ln -sf ~/.config/eza/eza-themes/themes/tokyonight.yml ~/.config/eza/theme.yml
 mkdir -p ~/.local/share/gnupg
 chmod 0700 ~/.local/share/gnupg
 ln -sf ~/.config/gnupg/gpg.conf ~/.local/share/gnupg/gpg.conf
-ln -sf ~/.config/gnupg/gpg-agent.conf ~/.local/share/gnupg/gpg-agent.conf
 ln -sf ~/.config/gnupg/dirmngr.conf ~/.local/share/gnupg/dirmngr.conf
 
 gsettings set org.gnome.desktop.input-sources xkb-options "['caps:escape']"
