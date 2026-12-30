@@ -1,4 +1,5 @@
 @c-development
+@multimedia
 @virtualization
 bear
 btrfs-assistant
