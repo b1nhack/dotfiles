@@ -162,14 +162,14 @@ $env.config.keybindings ++= [
         name: "control_n"
         modifier: Control
         keycode: "char_n"
-        mode: [emacs, helix_insert, helix_normal, vi_insert, vi_normal]
+        mode: [emacs, helix_insert, helix_normal, vi_insert]
         event: {edit: MoveToLineStart}
     }
     {
         name: "control_i"
         modifier: Control
         keycode: "char_i"
-        mode: [emacs, helix_insert, helix_normal, vi_insert, vi_normal]
+        mode: [emacs, helix_insert, helix_normal, vi_insert]
         event: {
             until: [
                 {send: HistoryHintComplete}
