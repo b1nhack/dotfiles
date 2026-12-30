@@ -5,6 +5,7 @@ path = ~/.config/tokyonight.nvim/extras/delta/tokyonight_night.gitconfig
 
 [delta]
 navigate = true
+dark = true
 hyperlinks = true
 side-by-side = true
 syntax-theme = tokyonight_night
