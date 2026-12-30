@@ -28,7 +28,7 @@ function M.setup(config)
         { "process", icons_enabled = false, padding = 0 },
       },
       tabline_x = { " " },
-      tabline_y = { "cpu", "battery", "datetime" },
+      tabline_y = { "battery", "datetime" },
       tabline_z = { "domain" },
     },
   })
