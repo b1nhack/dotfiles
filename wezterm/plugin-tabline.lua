@@ -5,8 +5,20 @@ local wezterm = require("wezterm") --[[@as WezTerm]]
 local tabline = wezterm.plugin.require("https://github.com/michaelbrusegard/tabline.wez")
 
 function M.setup(config)
+  local section_background = wezterm.color.get_builtin_schemes()[config.color_scheme].selection_bg
+
   tabline.setup({
     options = {
+      theme = config.color_scheme,
+      theme_overrides = {
+        normal_mode = { b = { bg = section_background } },
+        copy_mode = { b = { bg = section_background } },
+        search_mode = { b = { bg = section_background } },
+        tab = {
+          active = { bg = section_background },
+          inactive_hover = { bg = section_background },
+        },
+      },
       section_separators = { left = "", right = "" },
       component_separators = { left = "", right = "" },
       tab_separators = {
