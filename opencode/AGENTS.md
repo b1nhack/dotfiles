@@ -1,5 +1,9 @@
 # AGENTS.md
 
+## Shell
+
+- My interactive shell is Nushell (`nu`). Use Nushell syntax for commands I should run in my terminal. When running commands through a tool, use the shell provided by that tool.
+
 ## Temp directory
 
 - Write all temporary and scratch files under `/tmp/opencode/<task>/` — one subdirectory per task; never scatter files into `/tmp/` or `/var/tmp/` themselves.
