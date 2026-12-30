@@ -9,7 +9,7 @@ dconf/
 evolution/
 gnome-initial-setup-done
 gtk-3.0/
-ibus/*
+ibus/bus/
 io.github.clash-verge-rev.clash-verge-rev/
 mimeapps.list
 monitors.xml*
@@ -18,9 +18,6 @@ nushell/autoload/carapace.nu
 opencode/service.json
 org.gnome.Ptyxis/
 pulse/
-systemd/
 user-dirs.dirs
 user-dirs.locale
 uv/
-
-!ibus/rime/
