@@ -49,6 +49,12 @@ $env.config.cursor_shape.vi_normal = "block"
 $env.config.auto_pairs.enable = true
 
 # --------------------
+# Completions Behavior
+# --------------------
+
+$env.config.completions.persistent_menus = true
+
+# --------------------
 # Terminal Integration
 # --------------------
 
