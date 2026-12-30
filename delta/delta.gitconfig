@@ -10,3 +10,4 @@ hyperlinks = true
 side-by-side = hunk
 syntax-theme = tokyonight_night
 hunk-header-style = file line-number syntax
+wrap-max-lines = unlimited
