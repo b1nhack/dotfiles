@@ -1,0 +1,3 @@
+patch:
+  lunar_template: "{干支年}年{俗称农历月}{简记农历日}"
+  "editor/bindings/Control+Delete": noop
