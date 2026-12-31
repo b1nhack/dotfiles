@@ -13,6 +13,11 @@ ln -sf ~/.config/gnupg/dirmngr.conf ~/.local/share/gnupg/dirmngr.conf
 
 gsettings set org.gnome.desktop.input-sources xkb-options "['caps:escape']"
 
+# rime-ice
+
+ln -sf ~/.config/rime-ice/default.custom.yaml ~/.config/ibus/rime/default.custom.yaml
+ln -sf ~/.config/rime-ice/rime_ice.custom.yaml ~/.config/ibus/rime/rime_ice.custom.yaml
+
 # enable multimedia
 # https://rpmfusion.org/Configuration
 let fedora = rpm -E %fedora | str trim
