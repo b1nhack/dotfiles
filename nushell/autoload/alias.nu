@@ -3,6 +3,7 @@ alias ll = eza -lh --icons --group-directories-first
 alias m = neomutt
 alias n = fastfetch
 alias v = nvim
+alias blog-python = overlay use ~/.config/blog-python/.venv/bin/activate.nu
 
 alias ga = git add
 alias gd = git diff
