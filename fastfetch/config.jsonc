@@ -8,6 +8,10 @@
       "format": "{name}",
     },
     {
+      "type": "cpu",
+      "format": "{name} @ {freq-max}",
+    },
+    {
       "type": "display",
       "format": "{width}x{height} @ {refresh-rate} Hz",
     },
@@ -23,14 +27,6 @@
       "format": "{pretty-name} {version}",
     },
     "editor",
-    {
-      "type": "cpu",
-      "format": "{name} @ {freq-max}",
-    },
-    {
-      "type": "cpuusage",
-      "format": "{avg}",
-    },
     {
       "type": "memory",
       "format": " {used} / {total} ({percentage})",
