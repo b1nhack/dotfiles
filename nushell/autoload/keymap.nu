@@ -40,6 +40,21 @@ $env.config.keybindings = [
         event: {send: MenuPrevious}
     }
     {
+        name: "completion_cancel"
+        modifier: Control
+        keycode: "char_k"
+        mode: [
+            emacs
+            helix_insert
+            helix_normal
+            helix_select
+            vi_insert
+            vi_normal
+            vi_visual
+        ]
+        event: {send: MenuCancel}
+    }
+    {
         name: "history_menu"
         modifier: Control
         keycode: "char_r"
