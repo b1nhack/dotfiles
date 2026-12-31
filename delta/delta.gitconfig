@@ -1,13 +1,12 @@
 # vim: filetype=gitconfig
 
 [include]
-path = ~/.config/tokyonight.nvim/extras/delta/tokyonight_night.gitconfig
+	path = ~/.config/delta/tokyonight.delta/themes.gitconfig
 
 [delta]
-navigate = true
-dark = true
-hyperlinks = true
-side-by-side = hunk,140
-syntax-theme = tokyonight_night
-hunk-header-style = file line-number syntax
-wrap-max-lines = unlimited
+	features = tokyonight-night
+	navigate = true
+	hyperlinks = true
+	side-by-side = hunk,140
+	hunk-header-style = file line-number syntax
+	wrap-max-lines = unlimited

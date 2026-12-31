@@ -13,3 +13,6 @@
 [submodule "nushell/nu_scripts"]
 	path = nushell/nu_scripts
 	url = https://github.com/nushell/nu_scripts.git
+[submodule "delta/tokyonight.delta"]
+	path = delta/tokyonight.delta
+	url = https://github.com/b1nhack/tokyonight.delta.git
