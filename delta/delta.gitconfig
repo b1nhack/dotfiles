@@ -8,5 +8,4 @@
 	navigate = true
 	hyperlinks = true
 	side-by-side = hunk,140
-	hunk-header-style = file line-number syntax
 	wrap-max-lines = unlimited
