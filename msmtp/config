@@ -1,20 +1,17 @@
-defaults
-
-# TLS commands
-tls on
-tls_starttls off
-
 account b1n
 
 # General commands
 host smtp.migadu.com
-port 465
 domain b1n.io
 
 # Authentication commands
 auth on
 user b1n@b1n.io
-passwordeval "gpg -dq ~/.config/msmtp/pass.gpg"
+passwordeval "gpg2 --no-tty -q -d ~/.config/msmtp/pass.gpg"
+
+# TLS commands
+tls on
+tls_starttls off
 
 # Commands specific to sendmail mode
 from b1n@b1n.io
